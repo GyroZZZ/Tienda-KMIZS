@@ -12,7 +12,7 @@
 
 | Herramienta           | Para qué                                          | Estado                                                        |
 | --------------------- | ------------------------------------------------- | ------------------------------------------------------------- |
-| Google Analytics 4    | Visitas, eventos del embudo y atribución por UTM  | Implementado; se activa al definir `NEXT_PUBLIC_GA_ID`         |
+| Google Analytics 4    | Visitas, eventos del embudo y atribución por UTM  | Activo desde el 30 de noviembre de 2026                        |
 | Vercel Web Analytics  | Visitas, páginas vistas y referidores             | Activo (plan Hobby: solo páginas, sin eventos personalizados)  |
 | Pixel de Meta         | Campañas y público de remarketing                 | Instalado, apagado sin ID                                     |
 | Google Search Console | Indexación y consultas de búsqueda                | Verificación pendiente                                        |
@@ -89,9 +89,9 @@ así que GA4 no cuenta dos veces la misma compra si se recarga la página de gra
 - **Campañas:** GA4 → Adquisición → Adquisición de tráfico, agrupado por `session_source` y
   `session_campaign`. GA4 toma los `utm_*` de la URL de entrada.
 
-**Estado:** el código está listo y probado con un ID de prueba; falta crear la propiedad y guardar el
-`G-…` real en Vercel (producción y preview). Mientras la variable esté vacía, el componente no se
-renderiza y no se envía nada a Google.
+**Estado:** activo en producción desde el 30 de noviembre de 2026. El ID de la propiedad se guarda
+en Vercel como `NEXT_PUBLIC_GA_ID` (producción, preview y desarrollo); si la variable falta —por
+ejemplo en un fork—, el componente no se renderiza y no se envía nada a Google.
 
 ### Verificación con ID de prueba
 
@@ -105,6 +105,10 @@ Con `NEXT_PUBLIC_GA_ID=G-TEST000000` y consentimiento aceptado, en el build de p
   `en=add_to_cart`, etc.; la URL de la página viaja en `dl` con sus `utm_*`.
 - Sin consentimiento, `dataLayer` no recibe eventos y no se inserta el script de Google.
 
+En producción, desde el 30 de noviembre, el script carga con el ID real, `config` apunta a la
+propiedad y las peticiones `collect` de `page_view`, `view_item`, `add_to_cart`, `whatsapp_click` y
+`purchase` responden `204`.
+
 ---
 
 ## 4. Eventos del embudo
@@ -115,7 +119,7 @@ Con `NEXT_PUBLIC_GA_ID=G-TEST000000` y consentimiento aceptado, en el build de p
 | `add_to_cart`       | Al agregar una talla con stock al carrito             | `components/cart/AddToCart.tsx`               | `content_ids`, `content_name`, `value`, `num_items`             |
 | `initiate_checkout` | Al enviar el formulario de checkout con datos válidos | `components/checkout/CheckoutForm.tsx`        | valor del pedido, prendas y `contents` (slug, cantidad, precio) |
 | `purchase`          | Al ver la página de gracias con un pedido en la URL   | `components/checkout/OrderThankYou.tsx`       | `transaction_id`, `value`, `contents`, `num_items`              |
-| `whatsapp_click`    | Al pulsar el botón flotante de WhatsApp               | `components/layout/WhatsAppButton.tsx`        | `content_name` (`boton_flotante`) y los cuatro parámetros UTM   |
+| `whatsapp_click`    | Al pulsar el botón flotante de WhatsApp               | `components/layout/WhatsAppButton.tsx`        | `content_name` (`boton_flotante`); la sesión conserva los `utm_*` de la URL de entrada |
 
 `lib/analytics.ts` envía cada evento a `gtag` (GA4) y a `fbq` (Meta) si están disponibles y hay
 consentimiento, y a `va` (Vercel) cuando existe. El clic de WhatsApp se registra en Meta con el nombre
@@ -163,8 +167,10 @@ El perfil publicado es <https://www.tiktok.com/@kmizs5>. La bio debe llevar el e
 `utm_source=tiktok`, no el dominio pelado, para que la visita se pueda atribuir.
 
 `wa.me` está fuera del sitio, así que esos parámetros no aparecen como pageview. Por eso el botón
-también dispara el evento `whatsapp_click` con los mismos cuatro UTMs: ahí sí se puede contar y
-filtrar en GA4 → Tiempo real o en una exploración por `utm_content`.
+dispara el evento `whatsapp_click` con `content_name=boton_flotante` y sus propios UTMs
+(`web`/`referral`/`contacto`/`boton_flotante`) en el enlace y en el payload de Meta y Vercel. En GA4,
+la campaña de la visita se atribuye por la URL de entrada: todos los eventos de la sesión quedan
+asociados a ese origen, aunque el clic lleve los UTMs fijos del botón.
 
 ---
 
@@ -268,8 +274,8 @@ La tasa de conversión del embudo se calcula con los eventos, no con pedidos inv
 ## 9. Límites conocidos
 
 - **Vercel Hobby no mide eventos.** Solo páginas y referidores; el embudo depende de GA4.
-- **GA4 necesita el ID real.** Sin `NEXT_PUBLIC_GA_ID` no se envía nada a Google. La propiedad debe
-  crearla una persona con cuenta de Google y el ID se guarda en Vercel.
+- **GA4 depende de la variable.** Si `NEXT_PUBLIC_GA_ID` falta en un entorno (por ejemplo un fork),
+  ese entorno no envía nada a Google. El ID es público, como cualquier `NEXT_PUBLIC_*`.
 - **Sin eventos de servidor.** Si alguien bloquea JavaScript o un bloqueador de anuncios, la visita no
   se cuenta. Los pedidos sí quedan en la base.
 - **Pixel apagado.** Sin `NEXT_PUBLIC_META_PIXEL_ID` no hay datos de Meta; el resto de la medición
@@ -287,4 +293,4 @@ La tasa de conversión del embudo se calcula con los eventos, no con pedidos inv
 ## 10. Evidencia
 
 Las comprobaciones de este sprint están en [`docs/evidencias/e6/pruebas.md`](evidencias/e6/pruebas.md):
-enlace del botón con UTMs, eventos capturados y verificación de GA4 con un ID de prueba.
+enlace del botón con UTMs, eventos capturados y verificación de GA4 en local y en producción.
