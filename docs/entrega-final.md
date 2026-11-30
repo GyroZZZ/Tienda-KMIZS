@@ -63,7 +63,7 @@ Este documento reúne las pruebas del trabajo final en el orden de la lista del 
 
 - Alcance original: [`sprint-1.md`](sprint-1.md), [`sprint-2.md`](sprint-2.md),
   [`sprint-3.md`](sprint-3.md), [`sprint-4.md`](sprint-4.md) y el tablero de Trello del Sprint 4.
-- Cambios realizados después de la entrega: PR #40 a #44, con motivo, evidencia y justificación en
+- Cambios realizados después de la entrega: PR #40 a #51, con motivo, evidencia y justificación en
   [`cambios-post-entrega.md`](cambios-post-entrega.md). Ese documento está listo para que un
   integrante lo copie a la herramienta de seguimiento o lo envíe por correo a
   `hmorenod@unicartagena.edu.co`.
