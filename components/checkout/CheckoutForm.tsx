@@ -208,6 +208,11 @@ export function CheckoutForm({
       value: estimatedTotal ?? subtotal - discount,
       currency: "COP",
       content_ids: lines.map((line) => line.slug),
+      contents: lines.map((line) => ({
+        id: line.slug,
+        quantity: line.quantity,
+        item_price: line.product.price,
+      })),
       num_items: lines.reduce((count, line) => count + line.quantity, 0),
     });
     try {

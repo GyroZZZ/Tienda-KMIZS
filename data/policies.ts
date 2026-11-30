@@ -316,8 +316,9 @@ export const policies: Record<PolicySlug, Policy> = {
       {
         heading: "Cookies y analítica",
         body: [
-          "Usamos cookies necesarias para el carrito y la sesión. Si se activa la analítica, se usan métricas agregadas para entender el uso del sitio.",
-          "Puedes bloquear o eliminar cookies desde tu navegador; algunas funciones de la tienda pueden dejar de funcionar.",
+          "Usamos cookies necesarias para el carrito y la sesión. Con tu permiso, Google Analytics mide visitas y eventos del embudo, y el pixel de Meta mide campañas; si rechazas, no se cargan esas herramientas.",
+          "Vercel mide visitas y páginas de forma agregada, sin cookies y sin identificar personas.",
+          "Puedes cambiar tu decisión con «Preferencias de cookies» en el pie de página, o bloquear o eliminar cookies desde tu navegador; algunas funciones de la tienda pueden dejar de funcionar.",
         ],
       },
       {

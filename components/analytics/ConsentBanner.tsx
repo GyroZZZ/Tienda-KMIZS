@@ -37,8 +37,8 @@ export function ConsentBanner() {
         ¿Nos ayudas a medir?
       </h2>
       <p id="consent-description" className="mt-2 text-xs leading-relaxed text-ink/70">
-        Usamos analítica propia para saber qué camisetas se ven y para medir campañas en Meta. No
-        compartimos tus datos de compra. Puedes seguir comprando sin aceptar.{" "}
+        Usamos Google Analytics para saber qué camisetas se ven y el pixel de Meta para medir
+        campañas. No compartimos tus datos de compra. Puedes seguir comprando sin aceptar.{" "}
         <Link href="/politicas/privacidad" className="underline decoration-accent underline-offset-4">
           Política de privacidad
         </Link>
