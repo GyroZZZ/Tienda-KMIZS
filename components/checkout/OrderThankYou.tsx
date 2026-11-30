@@ -64,7 +64,13 @@ export function OrderThankYou() {
     trackEvent("purchase", {
       value: snapshot.total ?? snapshot.subtotal,
       currency: "COP",
+      transaction_id: orderId,
       content_ids: snapshot.lines.map((line) => line.name),
+      contents: snapshot.lines.map((line) => ({
+        id: line.name,
+        quantity: line.quantity,
+        item_price: Math.round(line.total / line.quantity),
+      })),
       num_items: snapshot.lines.reduce((count, line) => count + line.quantity, 0),
     });
   }, [orderId, snapshot]);

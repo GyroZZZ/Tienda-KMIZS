@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -57,10 +59,16 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const products = await getCatalog();
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html lang="es-CO" className={`${anton.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        {gaId ? (
+          <Script id="gtag-stub" strategy="beforeInteractive">
+            {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};`}
+          </Script>
+        ) : null}
         <CartProvider products={products}>
           <Header />
           <main className="flex-1">{children}</main>
@@ -69,6 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <ConsentBanner />
         </CartProvider>
         <Analytics />
+        {gaId ? <GoogleAnalytics measurementId={gaId} /> : null}
         {pixelId ? <MetaPixel pixelId={pixelId} /> : null}
       </body>
     </html>

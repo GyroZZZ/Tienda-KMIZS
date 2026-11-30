@@ -134,7 +134,7 @@ El reparto de responsables y revisores ya está aplicado en las cabeceras de los
 2. No había ningún registro diario antes de este índice; la tabla del apartado 3 es una reconstrucción, no un acta.
 3. Los días 3–7, 11–13 y 17 de noviembre no tienen commits. Conviene agruparlos por semana en lugar de dejar filas vacías.
 4. La evidencia visual de la tarjeta base (`[E1]`) está mezclada con la de `[E2]`; no hay carpeta `evidencias/e1`.
-5. Las capturas del panel de Vercel Analytics no existen: el panel pide inicio de sesión. Hay comandos `vc metrics` en `evidencias/e6/pruebas.md` para obtenerlas con la cuenta del equipo.
+5. Vercel Analytics quedó activo el 30 de noviembre, pero el plan Hobby no mide eventos personalizados; el embudo se movió a GA4 (sección 8 de `evidencias/e6/pruebas.md`). El panel de Vercel sigue pidiendo inicio de sesión: se dejaron comandos `vercel metrics` para reproducir las visitas con la cuenta del equipo.
 
 ---
 

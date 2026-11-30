@@ -184,21 +184,22 @@ puede afirmar posicionamiento. Preferimos declarar el pendiente antes que invent
 
 **En pantalla**
 
-**Herramienta:** Vercel Analytics (la alternativa que permite el PDF).
+**Herramientas:** Google Analytics 4 queda instrumentado para el embudo; Vercel mide visitas y referidores.
 
 | Evento | Cuándo se dispara |
 | ------ | ----------------- |
 | `view_item` | Se abre la ficha de un producto |
 | `add_to_cart` | Se agrega una variante al carrito |
-| `initiate_checkout` | Se entra al checkout |
-| `purchase` | El pedido queda registrado |
+| `initiate_checkout` | Se envía el formulario de checkout |
+| `purchase` | El pedido queda registrado, con `transaction_id` |
 | `whatsapp_click` | Se usa el botón de WhatsApp, con UTMs |
 
 **Gobierno del dato**
 
-- Consentimiento de cookies documentado; el pixel de Meta está **apagado** hasta contar con
-  `NEXT_PUBLIC_META_PIXEL_ID`.
-- El panel de Vercel exige inicio de sesión: se dejaron comandos `vc metrics` para reproducir cifras.
+- GA4 y el pixel de Meta solo se cargan si la persona acepta el aviso; Vercel mide sin cookies.
+- El pixel de Meta está **apagado** hasta contar con `NEXT_PUBLIC_META_PIXEL_ID`.
+- Vercel Hobby no mide eventos personalizados (requiere plan Pro): por eso el embudo se mide en GA4.
+- El ID de medición se guarda en Vercel como `NEXT_PUBLIC_GA_ID`.
 
 **Impacto: lo que se puede y no se puede afirmar**
 
@@ -206,7 +207,7 @@ puede afirmar posicionamiento. Preferimos declarar el pendiente antes que invent
 - Con tráfico de prueba **no hay muestra suficiente** para hablar de conversión ni de retorno.
 
 **Notas (0:50).** Ser explícito: un evento registrado no es una venta. La medición quedó instrumentada
-y auditable; la conclusión de impacto queda abierta.
+y verificada con un ID de prueba; la conclusión de impacto queda abierta.
 
 ---
 

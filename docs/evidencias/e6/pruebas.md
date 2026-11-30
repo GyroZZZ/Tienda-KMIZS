@@ -46,18 +46,22 @@ Con el pixel activo, el mismo clic se enviaría a Meta con el nombre estándar `
 
 ## 3. Vercel Web Analytics
 
-`<Analytics />` sigue montado en `app/layout.tsx`. La comprobación disponible sin iniciar sesión fue
-que el script se carga y `window.va` es una función que recibe el evento anterior.
+`<Analytics />` sigue montado en `app/layout.tsx`. La activación se completó el **30 de noviembre**:
+la consulta de visitas a la API responde `200` (antes `web_analytics_not_enabled`).
 
-**No hay captura del panel**: `https://vercel.com/dream-team-509f/tienda-kmizs/analytics` pide
-iniciar sesión y la sesión del agente no tiene acceso. Para verificarlo con la cuenta del equipo:
+**Límite del plan:** los eventos personalizados no están disponibles en Hobby. La misma API responde
+`402 payment_required` con *"Accessing Analytics custom events requires an Enterprise or Pro plan"*.
+Por eso Vercel solo mide visitas, páginas y referidores; el embudo se mide en GA4 (sección 8).
+
+El script descarta navegadores automatizados (`navigator.webdriver` o *Headless* en el user-agent),
+así que las pruebas con automatización no suman visitas. Las cifras se consultan con la cuenta del
+equipo:
 
 ```sh
-vc metrics vercel.analytics.page_view.count --scope dream-team-509f --project tienda-kmizs --since 7d --granularity 1d --json
-vc metrics vercel.analytics.event.count --scope dream-team-509f --project tienda-kmizs --group-by eventName --since 7d --json
+vercel metrics vercel.analytics.page_view.count --scope dream-team-509f --project tienda-kmizs --since 7d --granularity 1d --json
 ```
 
-O abrir el panel y revisar **Analytics → Events** buscando `whatsapp_click`.
+O en el panel: **Analytics → Visits**.
 
 ## 4. Documentación
 
@@ -222,3 +226,49 @@ configuradas y el pedido muestra el total con el envío aplicado.
 
 `npm run typecheck`, `npm run lint` y `npm run build` (segunda pasada, por el aviso de seguridad)
 terminan sin errores.
+
+---
+
+## 8. Google Analytics 4 (30 de noviembre)
+
+### Por qué se cambió
+
+Vercel Web Analytics quedó activo, pero su plan Hobby no mide eventos personalizados: la API de
+consulta responde `402 payment_required`. Para demostrar el embudo se implementó GA4, que sí los mide
+en el plan gratuito y además atribuye la campaña de origen.
+
+### Implementación
+
+- `components/analytics/GoogleAnalytics.tsx`: descarga `gtag/js` y ejecuta `config` solo si la persona
+  aceptó el aviso.
+- `app/layout.tsx`: define el stub de `dataLayer`/`gtag` con `beforeInteractive` cuando existe
+  `NEXT_PUBLIC_GA_ID`, para no perder los eventos que ocurren al montar la página.
+- `lib/analytics.ts`: envía a `gtag` con consentimiento; `initiate_checkout` se traduce a
+  `begin_checkout` y `purchase` incluye `transaction_id` e `items`.
+- `.env.example` documenta `NEXT_PUBLIC_GA_ID`.
+- El aviso de cookies y la política de privacidad nombran Google Analytics y el pixel de Meta.
+
+### Verificación local con `NEXT_PUBLIC_GA_ID=G-TEST000000`
+
+Build de producción local (`npm run start`) y navegador automatizado:
+
+| Comprobación                                                              | Resultado                                                                                          |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Carga directa de `/productos/basica-tinta` con consentimiento             | `dataLayer` recibe `view_item` con `items` (slug, nombre y precio)                                  |
+| Agregar una talla al carrito                                              | `add_to_cart` en `dataLayer` y `POST /g/collect` con `en=add_to_cart` y `pr1=idbasica-tinta~…`      |
+| Clic en el botón flotante de WhatsApp                                     | `whatsapp_click` con `content_name: boton_flotante`                                                 |
+| `/checkout/gracias?pedido=KM-QA-0002` con comprobante en `sessionStorage` | `purchase` con `transaction_id: KM-QA-0002`, `value: 159800` e `items` (2 × 79.900)                 |
+| Sin consentimiento                                                        | `dataLayer` sin eventos y sin `<script>` de `googletagmanager.com`                                  |
+| URL con UTMs                                                              | la petición `page_view` lleva `dl` con `utm_source`, `utm_medium`, `utm_campaign` y `utm_content`    |
+
+`initiate_checkout` no se probó de punta a punta en local porque `SHIPPING_RATES_CONFIRMED=false`
+deshabilita el botón de envío. Comparte la misma función `trackEvent` y se dispara antes de la
+petición a `/api/checkout`.
+
+La consulta de visitas de Vercel devolvió `200` con `0` visitantes: el script descarta navegadores
+automatizados, así que esa cifra no contradice la activación.
+
+### Pendiente
+
+Crear la propiedad de GA4 con la cuenta del equipo y guardar el ID `G-…` en Vercel (producción y
+preview) como `NEXT_PUBLIC_GA_ID`. Mientras la variable esté vacía, GA4 no envía datos.

@@ -48,13 +48,14 @@ Este documento reúne las pruebas del trabajo final en el orden de la lista del 
 
 ## 4. Análisis de impacto
 
-- Herramienta elegida: **Vercel Analytics** ("u otra herramienta" según el PDF), con eventos
-  `view_item`, `add_to_cart`, `initiate_checkout`, `purchase` y `whatsapp_click`.
-- No hay Google Analytics 4 ni Tag Manager; el pixel de Meta está apagado hasta que exista
-  `NEXT_PUBLIC_META_PIXEL_ID`. Consentimiento documentado en [`analitica.md`](analitica.md).
-- Evidencia del evento y del enlace con UTMs en
-  [`evidencias/e6/pruebas.md`](evidencias/e6/pruebas.md). El panel requiere inicio de sesión; en su
-  lugar quedaron comandos `vc metrics` para reproducir las cifras con la cuenta del equipo.
+- Herramienta elegida: **Google Analytics 4** para el embudo (`view_item`, `add_to_cart`,
+  `begin_checkout`, `purchase`, `whatsapp_click`) y **Vercel Web Analytics** para visitas y
+  referidores. Vercel Hobby no mide eventos personalizados; su API responde `402 payment_required`.
+- GA4 y el pixel de Meta solo se cargan con consentimiento; el pixel está apagado hasta que exista
+  `NEXT_PUBLIC_META_PIXEL_ID`. Detalle en [`analitica.md`](analitica.md).
+- Evidencia de los eventos y de la carga con un ID de prueba en
+  [`evidencias/e6/pruebas.md`](evidencias/e6/pruebas.md). El ID real se guarda en Vercel como
+  `NEXT_PUBLIC_GA_ID`; mientras falte, GA4 no envía datos y Vercel sigue midiendo visitas.
 - **Límite:** con tráfico de prueba no hay una muestra suficiente para hablar de impacto comercial.
   Las tasas se leen como tendencia del embudo, no como resultado de campaña.
 
