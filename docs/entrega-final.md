@@ -54,8 +54,8 @@ Este documento reúne las pruebas del trabajo final en el orden de la lista del 
 - GA4 y el pixel de Meta solo se cargan con consentimiento; el pixel está apagado hasta que exista
   `NEXT_PUBLIC_META_PIXEL_ID`. Detalle en [`analitica.md`](analitica.md).
 - Evidencia de los eventos y de la carga con un ID de prueba en
-  [`evidencias/e6/pruebas.md`](evidencias/e6/pruebas.md). El ID real se guarda en Vercel como
-  `NEXT_PUBLIC_GA_ID`; mientras falte, GA4 no envía datos y Vercel sigue midiendo visitas.
+  [`evidencias/e6/pruebas.md`](evidencias/e6/pruebas.md). El ID real quedó configurado en Vercel como
+  `NEXT_PUBLIC_GA_ID` y GA4 recibe datos desde el 30 de noviembre.
 - **Límite:** con tráfico de prueba no hay una muestra suficiente para hablar de impacto comercial.
   Las tasas se leen como tendencia del embudo, no como resultado de campaña.
 

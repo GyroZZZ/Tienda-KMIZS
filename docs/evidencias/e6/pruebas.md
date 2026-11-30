@@ -268,7 +268,18 @@ petición a `/api/checkout`.
 La consulta de visitas de Vercel devolvió `200` con `0` visitantes: el script descarta navegadores
 automatizados, así que esa cifra no contradice la activación.
 
-### Pendiente
+### Activación en producción (30 de noviembre)
 
-Crear la propiedad de GA4 con la cuenta del equipo y guardar el ID `G-…` en Vercel (producción y
-preview) como `NEXT_PUBLIC_GA_ID`. Mientras la variable esté vacía, GA4 no envía datos.
+- Variable `NEXT_PUBLIC_GA_ID` creada en Vercel para producción, preview y desarrollo.
+- Redeploy `dpl_Dfky5tZ9EZN4mhHX5tEkrQ1uf3RN` (commit `c037b37`), `READY` y con alias
+  `tienda-kmizs.vercel.app`.
+- `window.gtag` es una función y `dataLayer` recibe `config` con el ID de la propiedad.
+- Peticiones `POST /g/collect` con `tid` de la propiedad y respuesta `204`:
+  - `page_view` de la portada y de la ficha de producto.
+  - `view_item` con `pr1=idbasica-tinta~nmBásica Tinta~pr79900~qt1`.
+  - `add_to_cart` con el mismo `pr1`.
+  - `whatsapp_click` con `ep.content_name=boton_flotante`.
+  - `purchase` con `ep.transaction_id=KM-QA-0003`, `epn.value=159800` y `pr1=…~qt2`.
+- La URL de la página viaja en `dl`. Con
+  `?utm_source=tiktok&utm_medium=social&utm_campaign=prueba_qa&utm_content=bio`, GA4 atribuye la
+  sesión a esa campaña.

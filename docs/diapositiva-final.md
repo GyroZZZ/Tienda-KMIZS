@@ -184,7 +184,7 @@ puede afirmar posicionamiento. Preferimos declarar el pendiente antes que invent
 
 **En pantalla**
 
-**Herramientas:** Google Analytics 4 queda instrumentado para el embudo; Vercel mide visitas y referidores.
+**Herramientas:** Google Analytics 4 mide el embudo; Vercel mide visitas y referidores.
 
 | Evento | Cuándo se dispara |
 | ------ | ----------------- |
@@ -207,7 +207,7 @@ puede afirmar posicionamiento. Preferimos declarar el pendiente antes que invent
 - Con tráfico de prueba **no hay muestra suficiente** para hablar de conversión ni de retorno.
 
 **Notas (0:50).** Ser explícito: un evento registrado no es una venta. La medición quedó instrumentada
-y verificada con un ID de prueba; la conclusión de impacto queda abierta.
+y verificada en producción; la conclusión de impacto queda abierta.
 
 ---
 
